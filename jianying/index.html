@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剪映专业版 · 各版本官方下载地址</title>
+<style>
+  :root{
+    --bg:#0b0e12;
+    --bg-soft:#0f141a;
+    --card:#141a21;
+    --card-hover:#182029;
+    --line:#232c37;
+    --line-soft:#1b232c;
+    --text:#e7eef6;
+    --text-dim:#9aa8b8;
+    --text-faint:#64707f;
+    --accent:#16d8c6;
+    --accent-soft:rgba(22,216,198,.12);
+    --accent-line:rgba(22,216,198,.35);
+    --warn:#ffcf6b;
+    --danger:#ff6b6b;
+    --radius:14px;
+    --shadow:0 10px 40px rgba(0,0,0,.45);
+    --mono:ui-monospace,"Cascadia Mono","SF Mono",Consolas,"DejaVu Sans Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(1000px 520px at 12% -12%, rgba(22,216,198,.10), transparent 60%),
+      radial-gradient(760px 420px at 92% 0%, rgba(88,120,255,.08), transparent 62%),
+      var(--bg);
+    color:var(--text);
+    font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px;
+    line-height:1.6;
+    min-height:100vh;
+    padding:0 20px 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  header{padding:44px 0 26px}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .logo{
+    width:38px;height:38px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(145deg,#1b2530,#0d1218);
+    border:1px solid var(--line);
+    display:grid;place-items:center;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .logo svg{width:20px;height:20px}
+  h1{font-size:clamp(22px,3.4vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--text-dim);font-size:14px;margin-top:8px;max-width:720px}
+  .sub code{font-family:var(--mono);font-size:12.5px;color:var(--text);background:rgba(255,255,255,.05);padding:1px 6px;border-radius:5px}
+
+  /* ---------- meta chips ---------- */
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:6px 13px;font-size:13px;color:var(--text-dim);
+  }
+  .chip b{color:var(--text);font-weight:600}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .dot.gray{background:var(--text-faint);box-shadow:0 0 0 3px rgba(255,255,255,.05)}
+
+  /* ---------- latest hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    margin-top:26px;padding:22px 24px;
+    border-radius:var(--radius);
+    border:1px solid var(--accent-line);
+    background:linear-gradient(135deg,rgba(22,216,198,.13),rgba(22,216,198,.02) 55%),var(--card);
+    box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle,rgba(22,216,198,.18),transparent 68%);pointer-events:none;
+  }
+  .hero .tag{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;
+    color:#062a28;background:linear-gradient(180deg,#3ff0dd,#16d8c6);
+    padding:4px 10px;border-radius:6px;
+  }
+  .hero-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .hero-ver{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .hero-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px;color:var(--text-dim);font-size:13px}
+  .hero-meta span{display:inline-flex;align-items:center;gap:6px}
+  .hero-url{
+    margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  }
+  .url-box{
+    flex:1 1 420px;min-width:0;
+    font-family:var(--mono);font-size:12.5px;color:var(--text-dim);
+    background:#0a1015;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    user-select:all;
+  }
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    height:38px;padding:0 16px;border-radius:10px;cursor:pointer;
+    font-size:13.5px;font-weight:600;font-family:inherit;
+    border:1px solid var(--line);background:var(--bg-soft);color:var(--text);
+    transition:.18s ease;white-space:nowrap;
+  }
+  .btn:hover{background:var(--card-hover);border-color:#2f3a47}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{
+    background:linear-gradient(180deg,#2ae6d2,#12c3b2);color:#04211f;border-color:transparent;
+    box-shadow:0 6px 18px rgba(22,216,198,.22);
+  }
+  .btn-primary:hover{filter:brightness(1.06);background:linear-gradient(180deg,#2ae6d2,#12c3b2)}
+  .btn-ghost{background:transparent}
+  .btn svg{width:15px;height:15px;flex:0 0 auto}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    margin:30px 0 14px;
+  }
+  .search{
+    position:relative;flex:1 1 240px;min-width:0;
+  }
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--text-faint)}
+  .search input{
+    width:100%;height:40px;padding:0 12px 0 36px;border-radius:10px;
+    background:var(--bg-soft);border:1px solid var(--line);color:var(--text);
+    font-family:inherit;font-size:14px;outline:none;transition:.18s;
+  }
+  .search input::placeholder{color:var(--text-faint)}
+  .search input:focus{border-color:var(--accent-line);background:#0c1218;box-shadow:0 0 0 3px var(--accent-soft)}
+  .seg{display:inline-flex;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+  .seg button{
+    border:0;background:transparent;color:var(--text-dim);font-family:inherit;font-size:13px;
+    padding:7px 13px;border-radius:8px;cursor:pointer;transition:.16s;white-space:nowrap;
+  }
+  .seg button.on{background:var(--card-hover);color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+
+  /* ---------- table ---------- */
+  .table-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);
+  }
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;min-width:760px}
+  thead th{
+    position:sticky;top:0;z-index:2;
+    background:#101720;
+    color:var(--text-dim);font-weight:600;font-size:12.5px;letter-spacing:.03em;
+    text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  thead th:first-child{border-top-left-radius:var(--radius)}
+  thead th:last-child{border-top-right-radius:var(--radius);text-align:right}
+  tbody tr{transition:background .15s}
+  tbody tr:hover{background:var(--card-hover)}
+  td{padding:14px 16px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+  tbody tr:last-child td{border-bottom:0}
+  .ver{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .ver-num{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .badge{
+    font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:#04211f;background:linear-gradient(180deg,#3ff0dd,#16d8c6);
+    padding:2px 7px;border-radius:5px;line-height:1.5;
+  }
+  .build{font-family:var(--mono);font-size:12.5px;color:var(--text-dim);font-variant-numeric:tabular-nums}
+  .size{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .size small{color:var(--text-faint);font-size:12px}
+  .date{color:var(--text-dim);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .actions{display:flex;gap:8px;justify-content:flex-end}
+  .icon-btn{
+    width:34px;height:34px;border-radius:9px;display:inline-grid;place-items:center;
+    border:1px solid var(--line);background:var(--bg-soft);color:var(--text-dim);cursor:pointer;
+    transition:.16s;
+  }
+  .icon-btn:hover{color:var(--text);border-color:#2f3a47;background:var(--card-hover)}
+  .icon-btn svg{width:15px;height:15px}
+  .dl-btn{
+    display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:9px;
+    font-size:13px;font-weight:600;text-decoration:none;
+    color:#04211f;background:linear-gradient(180deg,#2ae6d2,#12c3b2);border:1px solid transparent;
+    transition:.16s;white-space:nowrap;
+  }
+  .dl-btn:hover{filter:brightness(1.07)}
+  .dl-btn svg{width:14px;height:14px}
+
+  /* empty */
+  .empty{padding:44px 20px;text-align:center;color:var(--text-faint);font-size:14px;display:none}
+
+  /* ---------- notes ---------- */
+  .notes{margin-top:26px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .note{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;
+  }
+  .note h3{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .note h3 .bar{width:3px;height:14px;border-radius:2px;background:var(--accent)}
+  .note ul{list-style:none;display:grid;gap:8px}
+  .note li{font-size:13px;color:var(--text-dim);display:grid;grid-template-columns:14px 1fr;gap:8px}
+  .note li .b{color:var(--accent)}
+  .note code{
+    font-family:var(--mono);font-size:12.5px;color:var(--text);
+    background:rgba(255,255,255,.05);padding:1px 5px;border-radius:4px;word-break:break-all;
+  }
+  .note .stub{
+    font-family:var(--mono);font-size:12px;color:var(--text-dim);word-break:break-all;
+    background:#0a1015;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-top:10px;
+  }
+  .note a{color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent-line)}
+  .note a:hover{border-bottom-style:solid}
+
+  footer{
+    margin-top:34px;padding-top:18px;border-top:1px solid var(--line-soft);
+    color:var(--text-faint);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:#0d1418;border:1px solid var(--accent-line);color:var(--text);
+    padding:11px 18px;border-radius:11px;font-size:13.5px;
+    box-shadow:0 12px 34px rgba(0,0,0,.55);
+    opacity:0;pointer-events:none;transition:.24s ease;z-index:99;
+    display:flex;align-items:center;gap:9px;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast svg{width:15px;height:15px;stroke:var(--accent)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:820px){
+    body{padding:0 14px 52px}
+    header{padding:30px 0 18px}
+    .brand{flex-wrap:nowrap;align-items:flex-start;gap:10px}
+    .logo{width:34px;height:34px;margin-top:2px}
+    h1{font-size:21px}
+    .sub{font-size:13px}
+    .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+    .chip{justify-content:flex-start;min-width:0;white-space:normal;line-height:1.45;flex-wrap:wrap;row-gap:2px}
+    .chip span,.chip b{white-space:nowrap;overflow-wrap:normal}
+    .hero{padding:18px 16px;margin-top:18px}
+    .hero-url{flex-direction:column;align-items:stretch;gap:8px}
+    .url-box{flex:none;width:100%;font-size:12px}
+    .hero-url .btn{width:100%}
+    .toolbar{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 12px}
+    .search{width:100%}
+    .seg{display:grid;grid-template-columns:1fr 1fr}
+    .seg button{text-align:center}
+    #exportBtn{width:100%}
+    thead{display:none}
+    table{min-width:0;width:100%}
+    tbody tr{display:grid;grid-template-columns:1fr;gap:5px;padding:16px 15px}
+    tbody tr:last-child{border-bottom:0}
+    td{padding:0;border:0}
+    td:nth-child(1){grid-column:1}
+    td:nth-child(2){grid-column:1;color:var(--text-faint)}
+    td:nth-child(3){grid-column:1}
+    td:nth-child(4){grid-column:1}
+    .actions{grid-column:1;margin-top:10px;flex-direction:row;justify-content:flex-start}
+    .dl-btn{flex:1;justify-content:center;height:38px}
+    .icon-btn{width:38px;height:38px;flex:0 0 auto}
+    .notes{grid-template-columns:1fr}
+    footer{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#16d8c6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/>
+        </svg>
+      </div>
+      <div>
+        <h1>剪映专业版 · 各版本<span>官方下载地址</span></h1>
+        <p class="sub">全部为官方 CDN 直链（<code>lf3-package.vlabstatic.com</code>），从上到下由新到旧；点击即可下载完整离线安装包，无需经过在线引导器。</p>
+      </div>
+    </div>
+
+    <div class="meta">
+      <span class="chip"><span class="dot"></span>已核验 <b id="statCount">8</b> 个版本</span>
+    </div>
+
+    <div class="hero">
+      <div class="hero-top">
+        <span class="tag">最新版</span>
+        <span class="hero-ver" id="heroVer">—</span>
+      </div>
+      <div class="hero-meta">
+        <span id="heroSize">—</span>
+        <span id="heroDate">—</span>
+        <span>Windows x64 · 完整离线包</span>
+      </div>
+      <div class="hero-url">
+        <div class="url-box" id="heroUrl" title=""></div>
+        <button class="btn btn-ghost" id="heroCopy" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          复制直链
+        </button>
+        <a class="btn btn-primary" id="heroDl" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg>
+          下载安装包
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="搜索版本号或构建号，如 11.9 / 14929" autocomplete="off">
+    </div>
+    <div class="seg" role="group" aria-label="排序">
+      <button class="on" data-sort="desc" type="button">新 → 旧</button>
+      <button data-sort="asc" type="button">旧 → 新</button>
+    </div>
+    <button class="btn btn-ghost" id="exportBtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg>
+      导出链接清单
+    </button>
+  </div>
+
+  <div class="table-card">
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>版本</th>
+            <th>构建号</th>
+            <th>文件大小</th>
+            <th>上传日期</th>
+            <th style="text-align:right">操作</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty">没有匹配的版本，换个关键词试试</div>
+  </div>
+
+  <div class="notes">
+    <div class="note">
+      <h3><span class="bar"></span>直链规则</h3>
+      <ul>
+        <li><span class="b">·</span><span><code>https://lf3-package.vlabstatic.com/obj/faceu-packages/Jianying_&lt;主&gt;_&lt;次&gt;_&lt;修订&gt;_&lt;构建&gt;_jianyingpro_0_creatortool.exe</code></span></li>
+        <li><span class="b">·</span><span>4.x / 5.x 早期是 <code>Jianying_split_5_4_0_11246_jianyingpro_0.exe</code>，6 以后统一为 <code>_creatortool.exe</code></span></li>
+        <li><span class="b">·</span><span>构建号不是公开递增序列，必须版本号 + 构建号成对使用</span></li>
+        <li><span class="b">·</span><span>旧包未清理，实测 5.9.0、5.4.0、11.1.0 仍可正常下载</span></li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <h3><span class="bar"></span>别下错：两种 exe</h3>
+      <ul>
+        <li><span class="b">·</span><span>本页约 600–990 MiB 的 <code>..._creatortool.exe</code>：完整离线包，双击安装</span></li>
+        <li><span class="b">·</span><span>2.9 MB 的 <code>jianying_..._1.2.57_installer.exe</code>：只是在线引导器，运行后还要再联网下载一遍</span></li>
+        <li><span class="b">·</span><span>安装位：默认 <code>%LOCALAPPDATA%\JianyingPro\Apps\&lt;版本&gt;</code>，安装时可改</span></li>
+      </ul>
+      <div class="stub" id="stubBox">在线引导器（1.2.57）<br>https://lf3-package.vlabstatic.com/obj/faceu-packages/installer/jianying_jianyingpro_0_1.2.57_installer.exe</div>
+    </div>
+
+    <div class="note">
+      <h3><span class="bar"></span>获取最新版地址</h3>
+      <ul>
+        <li><span class="b">·</span><span>官方配置接口：<code>https://www.capcut.cn/api/lv/get_tcc_config</code></span></li>
+        <li><span class="b">·</span><span>取 <code>data.windows_download_pkg.channel_default</code> 即当前最新引导器（渠道不同版本不同）</span></li>
+        <li><span class="b">·</span><span>ARM 设备看 <code>windows_arm_download_pkg</code>，命名带 <code>msstore_arm64ec</code></span></li>
+        <li><span class="b">·</span><span>直链 404 说明该版本已下架，换相邻构建号或更高版本</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <span>数据来源：官方 CDN 响应头（HTTP 200 / Content-Length / Last-Modified）逐条实测</span>
+    <span id="footTime"></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4 10-10"/></svg>
+  <span id="toastMsg">已复制</span>
+</div>
+
+<script>
+// 版本数据：按构建号从新到旧排列（已验证 200 + 真实字节数）
+const DATA = [
+  { ver:"11.9.2", build:"14929", bytes:996085896,  date:"2026-11-29", latest:true },
+  { ver:"11.9.1", build:"14912", bytes:996261984,  date:"2026-11-27" },
+  { ver:"11.8.0", build:"14778", bytes:1008941504, date:"2026-11-13" },
+  { ver:"11.7.0", build:"14652", bytes:932125528,  date:"2026-10-29" },
+  { ver:"11.7.0", build:"14570", bytes:923602680,  date:"2026-10-14" },
+  { ver:"11.6.0", build:"14552", bytes:923476976,  date:"2026-10-09" },
+  { ver:"11.5.0", build:"14471", bytes:703230952,  date:"2026-09-15" },
+  { ver:"11.4.2", build:"14459", bytes:614721512,  date:"2026-09-10" }
+];
+
+const BASE = "https://lf3-package.vlabstatic.com/obj/faceu-packages/";
+const fileName = d => `Jianying_${d.ver.replaceAll(".", "_")}_${d.build}_jianyingpro_0_creatortool.exe`;
+const fileUrl  = d => BASE + fileName(d);
+
+const fmtMiB = b => (b / 1024 / 1024).toFixed(1) + " MiB";
+const fmtMB  = b => (b / 1000 / 1000).toFixed(1) + " MB";
+const fmtBoth = b => `${fmtMB(b)} <small>(${fmtMiB(b)})</small>`;
+
+const rowsEl = document.getElementById("rows");
+const emptyEl = document.getElementById("empty");
+const qEl = document.getElementById("q");
+let sortDir = "desc";
+
+function iconCopy(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>`;
+}
+function iconDown(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m8 11 4 4 4-4"/><path d="M5 19h14"/></svg>`;
+}
+
+function render(){
+  const kw = qEl.value.trim().toLowerCase();
+  let list = DATA.slice().sort((a,b)=> sortDir === "desc"
+    ? Number(b.build) - Number(a.build)
+    : Number(a.build) - Number(b.build));
+
+  if (kw) list = list.filter(d =>
+    d.ver.toLowerCase().includes(kw) || d.build.includes(kw) || fileName(d).toLowerCase().includes(kw));
+
+  rowsEl.innerHTML = list.map(d => {
+    const url = fileUrl(d);
+    return `<tr>
+      <td>
+        <div class="ver">
+          <span class="ver-num">${d.ver}.${d.build}</span>
+          ${d.latest ? '<span class="badge">最新</span>' : ""}
+        </div>
+      </td>
+      <td class="build">${d.build}</td>
+      <td class="size">${fmtBoth(d.bytes)}</td>
+      <td class="date">${d.date}</td>
+      <td>
+        <div class="actions">
+          <button class="icon-btn" type="button" data-copy="${url}" title="复制直链" aria-label="复制直链">${iconCopy()}</button>
+          <a class="dl-btn" href="${url}" target="_blank" rel="noopener">${iconDown()}下载</a>
+        </div>
+      </td>
+    </tr>`;
+  }).join("");
+
+  emptyEl.style.display = list.length ? "none" : "block";
+  rowsEl.querySelectorAll("[data-copy]").forEach(b => {
+    b.addEventListener("click", () => copy(b.dataset.copy, "直链已复制"));
+  });
+}
+
+function copy(text, msg){
+  const done = () => toast(msg);
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallback(text, done));
+  } else fallback(text, done);
+}
+function fallback(text, done){
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); done(); } catch(e){ toast("复制失败，请手动选择链接"); }
+  ta.remove();
+}
+
+let tTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  t.classList.add("show");
+  clearTimeout(tTimer);
+  tTimer = setTimeout(() => t.classList.remove("show"), 1900);
+}
+
+// 顶部 hero + 统计
+(function init(){
+  const latest = DATA.find(d => d.latest);
+  document.getElementById("heroVer").textContent = `${latest.ver}.${latest.build}`;
+  document.getElementById("heroSize").textContent = `${fmtMiB(latest.bytes)} · ${fmtMB(latest.bytes)}`;
+  document.getElementById("heroDate").textContent = `上传于 ${latest.date}`;
+  const url = fileUrl(latest);
+  const heroUrl = document.getElementById("heroUrl");
+  heroUrl.textContent = url;
+  heroUrl.title = url;
+  document.getElementById("heroDl").href = url;
+  document.getElementById("heroCopy").addEventListener("click", () => copy(url, "最新版直链已复制"));
+
+  document.getElementById("statCount").textContent = DATA.length;
+
+  const now = new Date();
+  const stamp = now.toLocaleDateString("zh-CN", { year:"numeric", month:"2-digit", day:"2-digit" })
+    + " " + now.toLocaleTimeString("zh-CN", { hour:"2-digit", minute:"2-digit" });
+  document.getElementById("footTime").textContent = "页面生成：" + stamp;
+
+  render();
+})();
+
+// 交互
+qEl.addEventListener("input", render);
+document.querySelectorAll(".seg button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".seg button").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    sortDir = btn.dataset.sort;
+    render();
+  });
+});
+
+document.getElementById("exportBtn").addEventListener("click", () => {
+  const list = DATA.slice().sort((a,b) => Number(b.build) - Number(a.build));
+  const txt = list.map(d => `${d.ver}.${d.build}\t${fmtMiB(d.bytes)}\t${d.date}\t${fileUrl(d)}`).join("\r\n");
+  const blob = new Blob([txt], { type:"text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "剪映版本直链清单.txt";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast("已导出清单");
+});
+
+document.getElementById("stubBox").addEventListener("click", e => {
+  const url = "https://lf3-package.vlabstatic.com/obj/faceu-packages/installer/jianying_jianyingpro_0_1.2.57_installer.exe";
+  copy(url, "引导器直链已复制");
+});
+</script>
+</body>
+</html>
