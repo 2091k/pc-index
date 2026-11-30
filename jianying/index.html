@@ -360,7 +360,7 @@
     <div class="note">
       <h3><span class="bar"></span>别下错：两种 exe</h3>
       <ul>
-        <li><span class="b">·</span><span>本页约 600–990 MiB 的 <code>..._creatortool.exe</code>：完整离线包，双击安装</span></li>
+        <li><span class="b">·</span><span>本页约 600–990 MB 的 <code>..._creatortool.exe</code>：完整离线包，双击安装</span></li>
         <li><span class="b">·</span><span>2.9 MB 的 <code>jianying_..._1.2.57_installer.exe</code>：只是在线引导器，运行后还要再联网下载一遍</span></li>
         <li><span class="b">·</span><span>安装位：默认 <code>%LOCALAPPDATA%\JianyingPro\Apps\&lt;版本&gt;</code>，安装时可改</span></li>
       </ul>
@@ -406,9 +406,7 @@ const BASE = "https://lf3-package.vlabstatic.com/obj/faceu-packages/";
 const fileName = d => `Jianying_${d.ver.replaceAll(".", "_")}_${d.build}_jianyingpro_0_creatortool.exe`;
 const fileUrl  = d => BASE + fileName(d);
 
-const fmtMiB = b => (b / 1024 / 1024).toFixed(1) + " MiB";
-const fmtMB  = b => (b / 1000 / 1000).toFixed(1) + " MB";
-const fmtBoth = b => `${fmtMB(b)} <small>(${fmtMiB(b)})</small>`;
+const fmtSize = b => (b / 1024 / 1024).toFixed(1) + " MB";
 
 const rowsEl = document.getElementById("rows");
 const emptyEl = document.getElementById("empty");
@@ -441,7 +439,7 @@ function render(){
         </div>
       </td>
       <td class="build">${d.build}</td>
-      <td class="size">${fmtBoth(d.bytes)}</td>
+      <td class="size">${fmtSize(d.bytes)}</td>
       <td class="date">${d.date}</td>
       <td>
         <div class="actions">
@@ -485,7 +483,7 @@ function toast(msg){
 (function init(){
   const latest = DATA.find(d => d.latest);
   document.getElementById("heroVer").textContent = `${latest.ver}.${latest.build}`;
-  document.getElementById("heroSize").textContent = `${fmtMiB(latest.bytes)} · ${fmtMB(latest.bytes)}`;
+  document.getElementById("heroSize").textContent = fmtSize(latest.bytes);
   document.getElementById("heroDate").textContent = `上传于 ${latest.date}`;
   const url = fileUrl(latest);
   const heroUrl = document.getElementById("heroUrl");
@@ -517,7 +515,7 @@ document.querySelectorAll(".seg button").forEach(btn => {
 
 document.getElementById("exportBtn").addEventListener("click", () => {
   const list = DATA.slice().sort((a,b) => Number(b.build) - Number(a.build));
-  const txt = list.map(d => `${d.ver}.${d.build}\t${fmtMiB(d.bytes)}\t${d.date}\t${fileUrl(d)}`).join("\r\n");
+  const txt = list.map(d => `${d.ver}.${d.build}\t${fmtSize(d.bytes)}\t${d.date}\t${fileUrl(d)}`).join("\r\n");
   const blob = new Blob([txt], { type:"text/plain;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
